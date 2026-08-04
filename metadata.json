@@ -1,0 +1,6 @@
+{
+  "name": "NovaHost - Hébergeur Serveur Nova Life",
+  "description": "Panneau d'administration et d'hébergement gratuit pour serveurs Nova Life RP. Console RCON en temps réel, gestion des joueurs, fichiers de configuration, magasin de mods et assistant IA pour admins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
