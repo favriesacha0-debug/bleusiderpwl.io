@@ -1193,305 +1193,71 @@ export function serverRunning():boolean {
 // ===============================
 
 
+// ===============================
+// CONTROLE PROCESSUS NOVA LIFE
+// Compatible Render
+// ===============================
+
+export function serverRunning(): boolean {
+  return false;
+}
+
+
+// Démarrage désactivé sur Render
 export function startServerProc():
 {
- ok:boolean;
- message:string;
+  ok:boolean;
+  message:string;
 }
-
 {
-
-
-  if(serverRunning()) {
-
-
-    return {
-
-      ok:false,
-
-      message:
-      "Le serveur est déjà lancé."
-
-    };
-
-  }
-
-
-
-
-  const gameRoot =
-    path.dirname(
-      path.dirname(
-        serverRoot()
-      )
-    );
-
-
-
-  const exe =
-    path.join(
-      gameRoot,
-      "Nova-Life.exe"
-    );
-
-
-
-
-  if(!fs.existsSync(exe)) {
-
-
-    return {
-
-      ok:false,
-
-      message:
-      "Nova-Life.exe introuvable : "
-      + exe
-
-    };
-
-  }
-
-
-
-
-  const proc =
-    spawn(
-
-      exe,
-
-      [
-
-        "-batchmode",
-
-        "-nographics",
-
-        "-startServer",
-
-        path.basename(
-          serverRoot()
-        ),
-
-        "-logFile",
-
-        "Server.log"
-
-      ],
-
-      {
-
-        cwd:gameRoot,
-
-        detached:false,
-
-        stdio:"ignore",
-
-        windowsHide:true
-
-      }
-
-    );
-
-
-
-
-  serverHandle =
-  {
-
-    proc,
-
-    startedAt:
-    Date.now()
-
-  };
-
-
-
-
-
-  proc.on(
-    "exit",
-    ()=>{
-
-      serverHandle=null;
-
-    }
-  );
-
-
-
-
-
   return {
-
-
-    ok:true,
-
-
+    ok:false,
     message:
-    `Nova Life démarré PID ${proc.pid}`
-
-
+      "Le démarrage Nova Life est désactivé sur Render. Lance le serveur depuis une machine Windows."
   };
-
 }
 
 
-
-
-// ===============================
-// STOP SERVER
-// ===============================
-
-
-function stopPid(pid:number){
-
-
-  try {
-
-
-    execFileSync(
-
-      "taskkill",
-
-      [
-
-        "/PID",
-
-        String(pid),
-
-        "/T",
-
-        "/F"
-
-      ],
-
-      {
-        stdio:"ignore"
-      }
-
-    );
-
-
-  } catch {
-
-
-    try {
-
-
-      process.kill(
-        pid,
-        "SIGKILL"
-      );
-
-
-    } catch {
-
-      // rien
-
-    }
-
-  }
-
+// Arrêt désactivé sur Render
+export function stopServerProc():
+{
+  ok:boolean;
+  message:string;
 }
-
-
-
-
-
-export function stopServerProc(){
-
-
-  const pid =
-    serverHandle &&
-    serverHandle.proc.exitCode === null
-
-    ?
-
-    serverHandle.proc.pid
-
-    :
-
-    findDedicatedPid();
-
-
-
-
-  if(!pid){
-
-
-    return {
-
-      ok:false,
-
-      message:
-      "Aucun serveur actif."
-
-    };
-
-
-  }
-
-
-
-
-
-  stopPid(pid);
-
-
-
-  serverHandle=null;
-
-
-
-
+{
   return {
-
-    ok:true,
-
+    ok:false,
     message:
-    `Serveur arrêté PID ${pid}`
-
+      "L'arrêt Nova Life est désactivé sur Render."
   };
-
-
 }
 
 
-
-
-// ===============================
-// RESTART SERVER
-// ===============================
-
-
-export function restartServerProc(){
-
-
-  if(serverRunning()) {
-
-
-    stopServerProc();
-
-
-  }
-
-
-
-  return startServerProc();
-
-
+// Redémarrage désactivé
+export function restartServerProc():
+{
+  ok:boolean;
+  message:string;
+}
+{
+  return {
+    ok:false,
+    message:
+      "Le redémarrage Nova Life est désactivé sur Render."
+  };
 }
 
 
-
-
-// ===============================
-// STATUT SERVEUR
-// ===============================
-
-
-export function serverStatus(){
+// Statut serveur
+export function serverStatus()
+{
+  return {
+    running:false,
+    pid:null,
+    startedAt:null,
+    uptimeSeconds:0
+  };
+}
 
 
   const running =
